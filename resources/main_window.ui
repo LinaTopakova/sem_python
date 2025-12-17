@@ -1,0 +1,673 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Каталог рецептов</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QMainWindow {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #f4f9ff,
+                                stop:1 #e2f0ff);
+}
+QFrame#frame_categories, QFrame#frame_recipes, QWidget#topBar {
+    background-color: #ffffff;
+    border: 1px solid #c5dcf5;
+    border-radius: 8px;
+}
+QWidget#topBar {
+    padding: 4px;
+}
+QLabel#label_categories_title {
+    font-weight: bold;
+    color: #1f3b5f;
+}
+QPushButton {
+    background-color: #74b5ff;
+    color: white;
+    border: 1px solid #5a9de0;
+    border-radius: 6px;
+    padding: 3px 8px;
+}
+QPushButton:hover {
+    background-color: #8cc2ff;
+}
+QLineEdit {
+    background: #ffffff;
+    border: 1px solid #b6cff0;
+    border-radius: 4px;
+    padding: 2px 6px;
+}
+QTabWidget::pane {
+    border: none;
+}
+QTabBar::tab {
+    background: #e3f0ff;
+    border: 1px solid #c5dcf5;
+    border-bottom-color: #c5dcf5;
+    padding: 4px 10px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+}
+QTabBar::tab:selected {
+    background: #ffffff;
+}
+QCheckBox {
+    background: transparent;
+}
+QScrollArea {
+    border: none;
+    background: transparent;
+}
+QListWidget {
+    background: #ffffff;
+    border: 1px solid #dde7f7;
+    border-radius: 4px;
+}
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout_root">
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout_top">
+      <item>
+       <widget class="QLabel" name="label_logo">
+        <property name="minimumSize">
+         <size>
+          <width>55</width>
+          <height>50</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>55</width>
+          <height>50</height>
+         </size>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Box</enum>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="pixmap">
+         <pixmap>icon/icon.png</pixmap>
+        </property>
+        <property name="scaledContents">
+         <bool>true</bool>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btn_submit_recipe">
+        <property name="text">
+         <string>Отправить рецепт</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="edit_search">
+        <property name="placeholderText">
+         <string>Поиск</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btn_search">
+        <property name="text">
+         <string>Поиск</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout_center">
+      <item>
+       <widget class="QFrame" name="frame_categories">
+        <property name="minimumSize">
+         <size>
+          <width>200</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>260</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::StyledPanel</enum>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_categories">
+         <item>
+          <widget class="QLabel" name="label_categories_title">
+           <property name="text">
+            <string>Категории</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QListWidget" name="list_categories"/>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="frame_recipes">
+        <property name="frameShape">
+         <enum>QFrame::StyledPanel</enum>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_recipes">
+         <item>
+          <widget class="QTabWidget" name="tabWidget">
+           <property name="tabPosition">
+            <enum>QTabWidget::North</enum>
+           </property>
+           <property name="currentIndex">
+            <number>0</number>
+           </property>
+
+           <!-- Вкладка РЕЦЕПТЫ -->
+           <widget class="QWidget" name="tab_recipes">
+            <attribute name="title">
+             <string>Рецепты</string>
+            </attribute>
+            <layout class="QVBoxLayout" name="verticalLayout_tab_recipes">
+             <item>
+              <layout class="QHBoxLayout" name="horizontalLayout_filters">
+               <item>
+                <widget class="QLabel" name="label_filter_time">
+                 <property name="text">
+                  <string>Время:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QComboBox" name="combo_filter_time"/>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_filter_difficulty">
+                 <property name="text">
+                  <string>Сложность:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QComboBox" name="combo_filter_difficulty"/>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_filter_main_ing">
+                 <property name="text">
+                  <string>Ингредиент:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QComboBox" name="combo_filter_main_ingredient"/>
+               </item>
+               <item>
+                <widget class="QCheckBox" name="check_only_favorites">
+                 <property name="text">
+                  <string>Только избранные</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_sort_by">
+                 <property name="text">
+                  <string>Сортировать по:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QComboBox" name="combo_sort_by"/>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btn_reset_filters">
+                 <property name="text">
+                  <string>Сбросить</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QScrollArea" name="scroll_recipes">
+               <property name="widgetResizable">
+                <bool>true</bool>
+               </property>
+               <widget class="QWidget" name="scrollAreaWidgetContents">
+                <property name="geometry">
+                 <rect>
+                  <x>0</x>
+                  <y>0</y>
+                  <width>876</width>
+                  <height>605</height>
+                 </rect>
+                </property>
+                <layout class="QVBoxLayout" name="verticalLayout_cards">
+                 <item>
+                  <spacer name="verticalSpacer_bottom">
+                   <property name="orientation">
+                    <enum>Qt::Vertical</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>40</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                </layout>
+               </widget>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+
+           <!-- Вкладка ПЛАН НЕДЕЛИ -->
+           <widget class="QWidget" name="tab_plan">
+            <attribute name="title">
+             <string>План недели</string>
+            </attribute>
+            <layout class="QVBoxLayout" name="verticalLayout_plan_root">
+             <item>
+              <layout class="QGridLayout" name="gridLayout_plan">
+
+               <!-- Понедельник -->
+               <item row="0" column="0" colspan="3">
+                <layout class="QVBoxLayout" name="layout_day_mon">
+                 <item>
+                  <layout class="QHBoxLayout" name="layout_day_mon_header">
+                   <item>
+                    <widget class="QLabel" name="label_plan_mon">
+                     <property name="text">
+                      <string>Понедельник</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="horizontalSpacer_mon">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>40</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                   <item>
+                    <widget class="QToolButton" name="btn_add_mon">
+                     <property name="text">
+                      <string>+</string>
+                     </property>
+                     <property name="toolTip">
+                      <string>Добавить блюдо</string>
+                     </property>
+                     <property name="maximumWidth">
+                      <number>24</number>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <widget class="QListWidget" name="list_plan_mon"/>
+                 </item>
+                </layout>
+               </item>
+
+               <!-- Вторник -->
+               <item row="1" column="0" colspan="3">
+                <layout class="QVBoxLayout" name="layout_day_tue">
+                 <item>
+                  <layout class="QHBoxLayout" name="layout_day_tue_header">
+                   <item>
+                    <widget class="QLabel" name="label_plan_tue">
+                     <property name="text">
+                      <string>Вторник</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="horizontalSpacer_tue">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>40</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                   <item>
+                    <widget class="QToolButton" name="btn_add_tue">
+                     <property name="text">
+                      <string>+</string>
+                     </property>
+                     <property name="toolTip">
+                      <string>Добавить блюдо</string>
+                     </property>
+                     <property name="maximumWidth">
+                      <number>24</number>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <widget class="QListWidget" name="list_plan_tue"/>
+                 </item>
+                </layout>
+               </item>
+
+               <!-- Среда -->
+               <item row="2" column="0" colspan="3">
+                <layout class="QVBoxLayout" name="layout_day_wed">
+                 <item>
+                  <layout class="QHBoxLayout" name="layout_day_wed_header">
+                   <item>
+                    <widget class="QLabel" name="label_plan_wed">
+                     <property name="text">
+                      <string>Среда</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="horizontalSpacer_wed">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>40</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                   <item>
+                    <widget class="QToolButton" name="btn_add_wed">
+                     <property name="text">
+                      <string>+</string>
+                     </property>
+                     <property name="toolTip">
+                      <string>Добавить блюдо</string>
+                     </property>
+                     <property name="maximumWidth">
+                      <number>24</number>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <widget class="QListWidget" name="list_plan_wed"/>
+                 </item>
+                </layout>
+               </item>
+
+               <!-- Четверг -->
+               <item row="3" column="0" colspan="3">
+                <layout class="QVBoxLayout" name="layout_day_thu">
+                 <item>
+                  <layout class="QHBoxLayout" name="layout_day_thu_header">
+                   <item>
+                    <widget class="QLabel" name="label_plan_thu">
+                     <property name="text">
+                      <string>Четверг</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="horizontalSpacer_thu">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>40</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                   <item>
+                    <widget class="QToolButton" name="btn_add_thu">
+                     <property name="text">
+                      <string>+</string>
+                     </property>
+                     <property name="toolTip">
+                      <string>Добавить блюдо</string>
+                     </property>
+                     <property name="maximumWidth">
+                      <number>24</number>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <widget class="QListWidget" name="list_plan_thu"/>
+                 </item>
+                </layout>
+               </item>
+
+               <!-- Пятница -->
+               <item row="4" column="0" colspan="3">
+                <layout class="QVBoxLayout" name="layout_day_fri">
+                 <item>
+                  <layout class="QHBoxLayout" name="layout_day_fri_header">
+                   <item>
+                    <widget class="QLabel" name="label_plan_fri">
+                     <property name="text">
+                      <string>Пятница</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="horizontalSpacer_fri">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>40</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                   <item>
+                    <widget class="QToolButton" name="btn_add_fri">
+                     <property name="text">
+                      <string>+</string>
+                     </property>
+                     <property name="toolTip">
+                      <string>Добавить блюдо</string>
+                     </property>
+                     <property name="maximumWidth">
+                      <number>24</number>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <widget class="QListWidget" name="list_plan_fri"/>
+                 </item>
+                </layout>
+               </item>
+
+               <!-- Суббота -->
+               <item row="5" column="0" colspan="3">
+                <layout class="QVBoxLayout" name="layout_day_sat">
+                 <item>
+                  <layout class="QHBoxLayout" name="layout_day_sat_header">
+                   <item>
+                    <widget class="QLabel" name="label_plan_sat">
+                     <property name="text">
+                      <string>Суббота</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="horizontalSpacer_sat">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>40</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                   <item>
+                    <widget class="QToolButton" name="btn_add_sat">
+                     <property name="text">
+                      <string>+</string>
+                     </property>
+                     <property name="toolTip">
+                      <string>Добавить блюдо</string>
+                     </property>
+                     <property name="maximumWidth">
+                      <number>24</number>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <widget class="QListWidget" name="list_plan_sat"/>
+                 </item>
+                </layout>
+               </item>
+
+               <!-- Воскресенье -->
+               <item row="6" column="0" colspan="3">
+                <layout class="QVBoxLayout" name="layout_day_sun">
+                 <item>
+                  <layout class="QHBoxLayout" name="layout_day_sun_header">
+                   <item>
+                    <widget class="QLabel" name="label_plan_sun">
+                     <property name="text">
+                      <string>Воскресенье</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="horizontalSpacer_sun">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>40</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                   <item>
+                    <widget class="QToolButton" name="btn_add_sun">
+                     <property name="text">
+                      <string>+</string>
+                     </property>
+                     <property name="toolTip">
+                      <string>Добавить блюдо</string>
+                     </property>
+                     <property name="maximumWidth">
+                      <number>24</number>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <widget class="QListWidget" name="list_plan_sun"/>
+                 </item>
+                </layout>
+               </item>
+
+              </layout>
+             </item>
+
+             <!-- Кнопка очистки плана недели -->
+             <item>
+              <layout class="QHBoxLayout" name="horizontalLayout_clear_week">
+               <item>
+                <spacer name="horizontalSpacer_clear_left">
+                 <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btn_clear_week">
+                 <property name="text">
+                  <string>Очистить план недели</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="horizontalSpacer_clear_right">
+                 <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </item>
+
+            </layout>
+           </widget>
+
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

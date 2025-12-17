@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>AddRecipeDialog</class>
+ <widget class="QDialog" name="AddRecipeDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>700</width>
+    <height>650</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Рецепт</string>
+  </property>
+
+  <!-- Единый стиль диалога -->
+  <property name="styleSheet">
+   <string notr="true">
+QDialog {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #f4f9ff,
+                                stop:1 #e2f0ff);
+}
+
+/* рамки всех групп */
+QGroupBox {
+    background-color: #ffffff;
+    border: 1px solid #c5dcf5;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+/* заголовки групп */
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 12px;
+    padding: 2px 6px;
+    color: #234569;
+    font-weight: bold;
+    font-size: 11pt;
+}
+
+/* основные подписи слева */
+QLabel {
+    color: #234569;
+    font-size: 10pt;
+}
+
+/* поля ввода */
+QLineEdit, QComboBox, QTextEdit, QSpinBox {
+    background-color: #ffffff;
+    border: 1px solid #b6cff0;
+    border-radius: 4px;
+}
+
+/* таблица ингредиентов */
+QTableWidget {
+    background-color: #ffffff;
+    gridline-color: #dde7f7;
+    border-radius: 6px;
+}
+
+QHeaderView::section {
+    background-color: #dbeaff;
+    padding: 2px 6px;
+    border: 1px solid #c5dcf5;
+    font-size: 9pt;
+}
+
+/* кнопки */
+QPushButton {
+    background-color: #74b5ff;
+    color: white;
+    border: 1px solid #5a9de0;
+    border-radius: 6px;
+    padding: 4px 10px;
+}
+
+QPushButton:hover {
+    background-color: #8cc2ff;
+}
+
+/* scroll */
+QScrollArea {
+    border: none;
+    background: transparent;
+}
+
+/* кнопка удаления — более осторожный цвет */
+QPushButton#btn_delete {
+    background-color: #ff6b6b;
+    border-color: #e05656;
+}
+
+QPushButton#btn_delete:hover {
+    background-color: #ff8282;
+}
+   </string>
+  </property>
+
+  <layout class="QVBoxLayout" name="verticalLayout_root">
+
+   <!-- Основная информация -->
+   <item>
+    <widget class="QGroupBox" name="group_basic">
+     <property name="title">
+      <string>Основная информация</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_basic">
+
+      <!-- Название -->
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_title">
+        <property name="text">
+         <string>Название:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLineEdit" name="edit_title"/>
+      </item>
+
+      <!-- Категория -->
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_category">
+        <property name="text">
+         <string>Категория:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QComboBox" name="combo_category"/>
+      </item>
+
+      <!-- Сложность -->
+      <item row="2" column="0">
+       <widget class="QLabel" name="label_difficulty">
+        <property name="text">
+         <string>Сложность:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QComboBox" name="combo_difficulty">
+        <item><property name="text"><string>Легкий</string></property></item>
+        <item><property name="text"><string>Средний</string></property></item>
+        <item><property name="text"><string>Сложный</string></property></item>
+       </widget>
+      </item>
+
+      <!-- Порции -->
+      <item row="3" column="0">
+       <widget class="QLabel" name="label_servings">
+        <property name="text">
+         <string>Порций:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QSpinBox" name="spin_servings">
+        <property name="minimum"><number>1</number></property>
+        <property name="maximum"><number>99</number></property>
+        <property name="value"><number>4</number></property>
+       </widget>
+      </item>
+
+      <!-- Подготовка / готовка -->
+      <item row="4" column="0">
+       <widget class="QLabel" name="label_prep_time">
+        <property name="text">
+         <string>Подготовка (мин):</string>
+        </property>
+       </widget>
+      </item>
+      <item row="4" column="1">
+       <widget class="QSpinBox" name="spin_preparation_time">
+        <property name="minimum"><number>0</number></property>
+        <property name="maximum"><number>600</number></property>
+       </widget>
+      </item>
+
+      <item row="5" column="0">
+       <widget class="QLabel" name="label_cook_time">
+        <property name="text">
+         <string>Готовка (мин):</string>
+        </property>
+       </widget>
+      </item>
+      <item row="5" column="1">
+       <widget class="QSpinBox" name="spin_cooking_time">
+        <property name="minimum"><number>0</number></property>
+        <property name="maximum"><number>600</number></property>
+       </widget>
+      </item>
+
+      <!-- Обложка -->
+      <item row="0" column="2">
+       <widget class="QLabel" name="label_cover">
+        <property name="text">
+         <string>Обложка:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="2">
+       <widget class="QPushButton" name="btn_choose_cover">
+        <property name="text">
+         <string>Выбрать обложку</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="2" rowspan="3">
+       <widget class="QLabel" name="label_cover_preview">
+        <property name="minimumSize">
+         <size><width>120</width><height>80</height></size>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::StyledPanel</enum>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+        <property name="text">
+         <string>Нет фото</string>
+        </property>
+       </widget>
+      </item>
+
+      <!-- Краткое описание -->
+      <item row="6" column="0">
+       <widget class="QLabel" name="label_description">
+        <property name="text">
+         <string>Краткое описание:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="6" column="1" colspan="2">
+       <widget class="QTextEdit" name="edit_description"/>
+      </item>
+
+     </layout>
+    </widget>
+   </item>
+
+   <!-- ЕДИНЫЙ scrollArea для ингредиентов + шагов -->
+   <item>
+    <widget class="QScrollArea" name="scroll_main">
+     <property name="widgetResizable"><bool>true</bool></property>
+     <widget class="QWidget" name="scrollAreaWidgetContents_main">
+      <property name="geometry">
+       <rect><x>0</x><y>0</y><width>660</width><height>380</height></rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_main">
+
+       <!-- Ингредиенты с количеством -->
+       <item>
+        <widget class="QGroupBox" name="group_ingredients">
+         <property name="title">
+          <string>Ингредиенты</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_ingredients">
+          <item>
+           <widget class="QTableWidget" name="table_ingredients">
+            <property name="columnCount"><number>2</number></property>
+            <property name="rowCount"><number>0</number></property>
+            <column>
+             <property name="text"><string>Продукт</string></property>
+            </column>
+            <column>
+             <property name="text"><string>Количество</string></property>
+            </column>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_ing_buttons">
+            <item>
+             <widget class="QPushButton" name="btn_add_ingredient">
+              <property name="text">
+               <string>Добавить ингредиент</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btn_remove_ingredient">
+              <property name="text">
+               <string>Удалить выбранный</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_ing">
+              <property name="orientation"><enum>Qt::Horizontal</enum></property>
+              <property name="sizeHint">
+               <size><width>40</width><height>20</height></size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- Шаги приготовления -->
+       <item>
+        <widget class="QGroupBox" name="group_steps">
+         <property name="title">
+          <string>Шаги приготовления</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_steps_outer">
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_steps_header">
+            <item>
+             <widget class="QLabel" name="label_steps_hint">
+              <property name="text">
+               <string>Нажмите &quot;Добавить шаг&quot;, чтобы создать шаг с фото и описанием.</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_steps">
+              <property name="orientation"><enum>Qt::Horizontal</enum></property>
+              <property name="sizeHint">
+               <size><width>40</width><height>20</height></size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btn_add_step">
+              <property name="text">
+               <string>Добавить шаг</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+
+          <!-- контейнер для динамически добавляемых шагов -->
+          <item>
+           <widget class="QWidget" name="steps_container_widget">
+            <layout class="QVBoxLayout" name="verticalLayout_steps_container">
+             <item>
+              <spacer name="verticalSpacer_steps">
+               <property name="orientation"><enum>Qt::Vertical</enum></property>
+               <property name="sizeHint">
+                <size><width>20</width><height>40</height></size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <item>
+        <spacer name="verticalSpacer_bottom">
+         <property name="orientation"><enum>Qt::Vertical</enum></property>
+         <property name="sizeHint">
+          <size><width>20</width><height>20</height></size>
+         </property>
+        </spacer>
+       </item>
+
+      </layout>
+     </widget>
+    </widget>
+   </item>
+
+   <!-- Кнопки сохранения / удаления -->
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_buttons">
+     <item>
+      <widget class="QPushButton" name="btn_delete">
+       <property name="text">
+        <string>Удалить рецепт</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer_buttons">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint">
+        <size><width>40</width><height>20</height></size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_save">
+       <property name="text">
+        <string>Сохранить</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_cancel">
+       <property name="text">
+        <string>Отмена</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
